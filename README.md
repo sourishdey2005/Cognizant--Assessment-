@@ -1,181 +1,465 @@
-# Community Event Portal (HTML + CSS + JavaScript)
+# Community Event Portal
 
-A local community event portal that lets users explore upcoming events, register, leave feedback, and view an event gallery. The project also includes a complete **MySQL** database schema + **25 SQL exercises** for practicing joins, subqueries, grouping, and date/time queries.
+A browser-based portal for residents to register for events, check locations, and access community services. Built with HTML5, CSS3, JavaScript, and MySQL.
 
 ---
 
-## Project Structure
+## Table of Contents
 
-- **`index.html`** – Main front-end UI (single-page layout)
-- **`styles.css`** – Professional light-themed UI styling
-- **`main.js`** – Client-side JS for events rendering, filtering, and form interactions
-- **`help.html`** – Help page
-- **`Database/`** – SQL scripts
-  - **`schema.sql`** – Creates DB, tables, constraints, and sample data
-  - **`exercises.sql`** – 25 solved SQL exercises
-  - **`README.md`** – Database usage notes
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Technical Documentation](#technical-documentation)
+  - [HTML5 Exercises](#html5-exercises)
+  - [CSS3 Exercises](#css3-exercises)
+  - [JavaScript Exercises](#javascript-exercises)
+  - [MySQL Exercises](#mysql-exercises)
+- [Database Schema](#database-schema)
+- [Setup Instructions](#setup-instructions)
+- [Developer](#developer)
+
+---
+
+## Project Overview
+
+The Local Community Event Portal serves residents by providing:
+
+- Event registration and management
+- Location-based event discovery
+- Community service access
+- User feedback collection
 
 ---
 
 ## Features
 
-### UI/UX
-- Modern navigation bar with responsive mobile menu
-- Welcome banner with animated heading and call-to-action buttons
-- Clean light background theme with gradient effects
-- Animated sections with fade-in and slide-in effects
-- Interactive stat cards, service cards, and event cards with hover effects
-- Multi-column news article layout
-- Responsive design for mobile and tablet devices
+### Front-end
+| Feature | Description |
+|---------|-------------|
+| Responsive Navigation | Mobile-friendly hamburger menu |
+| Welcome Banner | Animated hero section with CTA buttons |
+| Event Gallery | Image grid of past events |
+| Registration Form | Form validation and submission |
+| Feedback System | Phone validation and character counter |
+| Geolocation | Browser-based location detection |
+| User Preferences | localStorage/sessionStorage integration |
+
+### Database
+- User management
+- Event scheduling
+- Session tracking
+- Registration system
+- Feedback collection
+- Resource management
 
 ---
 
-## Front-end Technical Documentation
+## Technical Documentation
 
-### HTML Elements & Structure
+---
 
-#### Navigation (`<nav>`)
-- **Class**: `navbar` - Fixed position with dark background and blur effect
-- **Elements**: Logo, navigation links, mobile menu toggle
-- **Links**: Home, Events, Services, Gallery, News, Contact, Help
+## HTML5 Exercises
 
-#### Welcome Banner (`<div id="welcomeBanner">`)
-- **Class**: `banner-content` - Centered content container
-- **Elements**:
-  - `.banner-badge` - Styled badge showing "Community Event Portal"
-  - `<h1>` - Main heading with slide-in animation
-  - `.banner-tagline` - Descriptive subtitle text
-  - `.cta-buttons` - Container for action buttons
-    - `.btn-primary` - "Browse Events" button
-    - `.btn-secondary` - "Register Now" button
-  - `.offer-badge` - Promotional badge with early bird offer
+### 1. HTML5 Base Template
+**Scenario**: Setting up the base document for the portal.
 
-#### Home Section (`<section id="home">`)
-- **Stat Cards** (4 cards in grid): Total Events, Community Members, Locations, Satisfaction Rate
+**Implementation**:
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Community Event Portal</title>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- Main -->
+    <!-- Footer -->
+</body>
+</html>
+```
 
-#### Services Section (`<section id="services">`)
-- **Service Cards** (3 cards): Event Registration, Event Location, Notifications
+### 2. Navigation and Linking
+**Scenario**: Navigate between Home, Events, and Contact sections.
 
-#### Events Section (`<section id="events">`)
-- **Search Filter**: Text input for event search
-- **Category Filter**: Dropdown with Festival, Workshop, Music, Sports options
-- **Event Grid**: Dynamic container for event cards
+**Implementation**:
+- `<nav>` with anchor tags linking to section IDs
+- External link to `help.html` with `target="_blank"`
 
-#### Gallery Section (`<section id="gallery">`)
-- **Static Event Cards**: 6 event images with titles and locations
+### 3. Welcome Message with Styling
+**Scenario**: Display styled welcome banner for logged-in users.
 
-#### Registration Section (`<section id="registration">`)
-- **Form Fields**:
-  - Name (text input)
-  - Email (email input)
-  - Event Date (date picker)
-  - Event Type (dropdown with fees)
-  - Message (textarea with character counter)
-- **Output**: Fee display and confirmation message
+**Implementation**:
+- `<div id="welcomeBanner">` with blue background
+- Inline styles for special offers
+- `.highlight` class for visual emphasis
 
-#### Feedback Section (`<section id="feedback">`)
-- **Phone Validation**: 10-digit number validation
-- **Promo Video**: Embedded video player
-- **Image Gallery**: Double-click to enlarge functionality
+### 4. Image Gallery
+**Scenario**: Show images from past events.
 
-#### Location Section (`<section id="location">`)
-- **Geolocation Button**: "Find Nearby Events" with browser geolocation API
+**Implementation**:
+- `<table>` with 2 rows × 3 columns of `<img>` tags
+- `alt`, `title`, and styled borders via class
 
-#### Preferences Section (`<section id="preferences">`)
-- **Event Type Preference**: Saved to localStorage/sessionStorage
-- **Clear Preferences Button**
+### 5. Event Registration Form
+**Scenario**: Residents register for events.
 
-#### News Section (`<section id="news">`)
-- **Multi-column Article**: Community bulletin with upcoming events
+**Implementation**:
+- Input types: text, email, date, select, textarea
+- `placeholder`, `required`, `autofocus` attributes
+- `<output>` for confirmation message
 
-### CSS Styling Classes
+### 6. Event Feedback with Events Handling
+**Scenario**: Collect real-time user feedback.
 
-| Class | Purpose |
+**Implementation**:
+- `onblur` for phone validation
+- `onchange` for event fee display
+- `onclick` for confirmation alerts
+- `ondblclick` for image enlargement
+- `oninput` for character counting
+
+### 7. Video Invite with Media Events
+**Scenario**: Event promo video with media events.
+
+**Implementation**:
+- `<video>` with `controls` attribute
+- `oncanplay` for ready message
+- `onbeforeunload` for navigation warning
+
+### 8. Saving User Preferences
+**Scenario**: Store preferred event type for returning users.
+
+**Implementation**:
+- Save to `localStorage` on selection
+- Retrieve and pre-select on page load
+- "Clear Preferences" button for `localStorage.clear()` and `sessionStorage.clear()`
+
+### 9. Geolocation for Event Mapping
+**Scenario**: Locate nearest event to user.
+
+**Implementation**:
+- "Find Nearby Events" button
+- `getCurrentPosition()` for coordinates
+- Error handling for permission denial/timeouts
+- `enableHighAccuracy: true` option
+
+### 10. Debugging with Chrome DevTools
+**Scenario**: Debug layout and script issues.
+
+**Implementation**:
+- "Inspect Element" for live style modification
+- Console tab for script logs
+- Breakpoints for variable inspection
+
+---
+
+## CSS3 Exercises
+
+### 1. CSS Inclusion Methods
+**Scenario**: Experiment with inline, internal, and external styles.
+
+**Implementation**:
+- Inline: `<h1 style="color: red">`
+- Internal: `<style>` in `<head>` for body background
+- External: `<link rel="stylesheet" href="styles.css">`
+- Comments: `/* Header styles */`
+
+### 2. CSS Syntax and Comments
+**Scenario**: Maintain clean, readable stylesheet.
+
+**Implementation**:
+```css
+/* Style for main CTA button */
+.cta-button {
+    background-color: #007BFF;
+    color: white;
+}
+```
+
+### 3. Selectors Playground
+**Scenario**: Style elements using various selector types.
+
+**Implementation**:
+- Universal: `* { margin: 0; padding: 0; }`
+- Element: `h2 { font-size: 1.5rem; }`
+- ID: `#mainHeader { color: blue; }`
+- Class: `.eventCard { border: 1px solid #ddd; }`
+- Grouping: `h3, p { font-family: Arial; }`
+
+### 4. Color & Background Styling
+**Scenario**: Theme portal per city council branding.
+
+**Implementation**:
+- HEX: `color: #333333`
+- RGBA: `background: rgba(0,0,0,0.1)`
+- Gradients: `background: linear-gradient(135deg, #e3f2fd, #bbdefb)`
+
+### 5. Typography
+**Scenario**: Enhance font appearance and readability.
+
+**Implementation**:
+- Google Fonts via `<link>`
+- Properties: `font-family`, `font-size`, `font-weight`
+- Text: `text-align`, `text-transform`, `line-height`
+
+### 6. Link and List Styling
+**Scenario**: Customize default link and list appearance.
+
+**Implementation**:
+- `:link`, `:hover`, `:active`, `:visited` pseudo-classes
+- `list-style-type: none` for nav menus
+
+### 7. Table Styling
+**Scenario**: Clean admin table layout.
+
+**Implementation**:
+- `border-collapse: collapse`
+- `nth-child(even)` for zebra striping
+- `text-align: center`
+
+### 8. Box Model & Layout Control
+**Scenario**: Control element spacing.
+
+**Implementation**:
+- `margin`, `padding`, `border`
+- `outline` for form field highlighting
+- Compare `visibility: hidden` vs `display: none`
+
+### 9. Multiple Columns
+**Scenario**: Newspaper-style community bulletin.
+
+**Implementation**:
+```css
+.news-article {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid gray;
+}
+```
+
+### 10. Responsive Web Design
+**Scenario**: Support mobile, tablet, desktop users.
+
+**Implementation**:
+```css
+@media screen and (max-width: 768px) {
+    .nav-links { flex-direction: column; }
+}
+```
+
+---
+
+## JavaScript Exercises
+
+### 1. JavaScript Basics
+**Scenario**: Configure portal JavaScript environment.
+
+**Implementation**:
+- `<script src="main.js"></script>`
+- `console.log("Welcome to the Community Portal")`
+- `window.onload` for page load notification
+
+### 2. Syntax, Data Types, Operators
+**Scenario**: Store event details.
+
+**Implementation**:
+```javascript
+const eventName = "Tech Meetup";
+const eventDate = "2025-06-10";
+let seats = 100;
+seats--; // Decrement on registration
+```
+
+### 3. Conditionals, Loops, Error Handling
+**Scenario**: Display valid events only.
+
+**Implementation**:
+```javascript
+events.forEach(event => {
+    if (event.date > today && event.seats > 0) {
+        displayEvent(event);
+    }
+});
+```
+
+### 4. Functions, Scope, Closures
+**Scenario**: Create reusable event operations.
+
+**Implementation**:
+```javascript
+function createTracker() {
+    let count = 0;
+    return () => ++count;
+}
+const trackRegistrations = createTracker();
+```
+
+### 5. Objects and Prototypes
+**Scenario**: Model events as objects.
+
+**Implementation**:
+```javascript
+class Event {
+    constructor(title, date) {
+        this.title = title;
+        this.date = date;
+    }
+    checkAvailability() { return this.seats > 0; }
+}
+```
+
+### 6. Arrays and Methods
+**Scenario**: Manage event array.
+
+**Implementation**:
+```javascript
+events.push(newEvent);
+const musicEvents = events.filter(e => e.type === 'music');
+const cards = events.map(e => `<div>${e.title}</div>`);
+```
+
+### 7. DOM Manipulation
+**Scenario**: Display events dynamically.
+
+**Implementation**:
+```javascript
+const container = document.querySelector('#eventsContainer');
+const card = document.createElement('div');
+container.appendChild(card);
+```
+
+### 8. Event Handling
+**Scenario**: Interactive buttons and filters.
+
+**Implementation**:
+```javascript
+button.onclick = register;
+select.onchange = filterEvents;
+input.onkeydown = searchEvents;
+```
+
+### 9. Async JS, Promises, Async/Await
+**Scenario**: Fetch event data from API.
+
+**Implementation**:
+```javascript
+async function fetchEvents() {
+    const response = await fetch('/api/events');
+    return response.json();
+}
+```
+
+### 10. Modern JavaScript Features
+**Scenario**: Concise, maintainable code.
+
+**Implementation**:
+```javascript
+const { name, email } = form.elements;
+const updatedEvents = [...events].filter(e => e.active);
+```
+
+### 11. Working with Forms
+**Scenario**: Connect form to JavaScript.
+
+**Implementation**:
+```javascript
+form.addEventListener('submit', e => {
+    e.preventDefault();
+    validateForm();
+});
+```
+
+### 12. AJAX & Fetch API
+**Scenario**: Send registration to server.
+
+**Implementation**:
+```javascript
+fetch('/api/register', {
+    method: 'POST',
+    body: JSON.stringify(userData)
+});
+```
+
+### 13. Debugging and Testing
+**Scenario**: Debug registration failures.
+
+**Implementation**:
+- Chrome DevTools Console for logs
+- Network tab for API requests
+- Breakpoints for variable inspection
+
+### 14. jQuery and JS Frameworks
+**Scenario**: Simplify DOM tasks with jQuery.
+
+**Implementation**:
+```javascript
+$('#registerBtn').click(register);
+$('.eventCard').fadeIn();
+```
+
+---
+
+## MySQL Exercises
+
+### Database Schema
+
+| Table | Columns |
 |-------|---------|
-| `.navbar` | Fixed navigation bar styling |
-| `.logo` | Brand logo with span color |
-| `.nav-links` | Horizontal navigation links |
-| `.menu-toggle` | Mobile hamburger menu |
-| `#welcomeBanner` | Hero section with gradient background |
-| `.banner-badge` | Introductory badge styling |
-| `.banner-tagline` | Tagline paragraph styling |
-| `.offer-badge` | Promotional ribbon styling |
-| `.cta-buttons` | Button container with flex layout |
-| `.btn-primary/.btn-secondary` | Gradient button styling |
-| `.stats-grid` | 4-column grid for statistics |
-| `.stat-card` | Individual stat card styling |
-| `.services-grid` | 3-column grid for services |
-| `.service-card` | Service card with icon |
-| `.search-filter` | Search and filter controls |
-| `.event-grid` | 3-column event card grid |
-| `.event-card` | Event card with image and text |
-| `.form-row` | 2-column form layout |
-| `.fee-display` | Fee information box |
-| `.success-message` | Success confirmation styling |
-| `.feedback-content` | 2-column feedback layout |
-| `.video-container` | Centered video wrapper |
-| `.location-result` | Location information display |
-| `.news-article` | Multi-column news layout |
-| `.loading-spinner` | Centered loading indicator |
-| `footer` | Dark footer section |
+| **Users** | user_id, full_name, email, city, registration_date |
+| **Events** | event_id, title, description, city, start_date, end_date, status, organizer_id |
+| **Sessions** | session_id, event_id, title, speaker_name, start_time, end_time |
+| **Registrations** | registration_id, user_id, event_id, registration_date |
+| **Feedback** | feedback_id, user_id, event_id, rating, comments, feedback_date |
+| **Resources** | resource_id, event_id, resource_type, resource_url, uploaded_at |
 
-### JavaScript Functions
+### SQL Exercises
 
-| Function | Description |
-|----------|-------------|
-| `toggleMenu()` | Toggles mobile navigation menu |
-| `handleSubmit(event)` | Form submission handler with confirmation |
-| `savePreference()` | Saves preferred event type to localStorage |
-| `clearPreferences()` | Clears localStorage and sessionStorage |
-| `showFee()` | Displays selected event registration fee |
-| `countChars()` | Updates character count for message field |
-| `validatePhone()` | Validates 10-digit phone number |
-| `handleFeedbackSubmit()` | Validates phone for feedback submission |
-| `showConfirmation()` | Shows alert for feedback submitted |
-| `enlargeImage(img)` | Toggles image enlargement on double-click |
-| `findNearbyEvents()` | Uses Geolocation API to get user location |
-| `searchEvents()` | Filters events by search term |
-| `filterEventsByCategory()` | Filters events by category |
+| # | Exercise |
+|---|----------|
+| 1 | User Upcoming Events - Show upcoming events by city |
+| 2 | Top Rated Events - Events with avg rating (min 10 feedbacks) |
+| 3 | Inactive Users - No registrations in 90 days |
+| 4 | Peak Session Hours - Sessions between 10 AM - 12 PM |
+| 5 | Most Active Cities - Top 5 cities by registrations |
+| 6 | Event Resource Summary - Count resources per event |
+| 7 | Low Feedback Alerts - Users rating < 3 |
+| 8 | Sessions per Upcoming Event - Count sessions |
+| 9 | Organizer Event Summary - Events by organizer |
+| 10 | Feedback Gap - Events with registrations but no feedback |
+| 11 | Daily New User Count - Last 7 days |
+| 12 | Event with Maximum Sessions |
+| 13 | Average Rating per City |
+| 14 | Most Registered Events - Top 3 |
+| 15 | Event Session Time Conflict - Overlapping sessions |
+| 16 | Unregistered Active Users - 30 days, no events |
+| 17 | Multi-Session Speakers - Speakers with multiple sessions |
+| 18 | Resource Availability Check - Events without resources |
+| 19 | Completed Events with Feedback Summary |
+| 20 | User Engagement Index - Events + feedbacks per user |
+| 21 | Top Feedback Providers - Top 5 users |
+| 22 | Duplicate Registrations Check |
+| 23 | Registration Trends - Month-wise last 12 months |
+| 24 | Average Session Duration per Event |
+| 25 | Events Without Sessions |
 
 ---
 
-## Database (MySQL)
+## Setup Instructions
 
-### Requirements
-- MySQL Server 8.x
-- MySQL client (CLI)
+### Website
+1. Open `index.html` in a browser
 
-### Run `schema.sql`
-In MySQL client:
-
+### Database
 ```sql
-SOURCE d:/Cognizant Nurture/Community Event Portal/Database/schema.sql;
+SOURCE Database/schema.sql;
 USE community_portal;
-SHOW TABLES;
+SOURCE Database/exercises.sql;
 ```
-
-### Run `exercises.sql`
-```sql
-SOURCE d:/Cognizant Nurture/Community Event Portal/Database/exercises.sql;
-```
-
----
-
-## How to Run the Website
-
-1. Open **`index.html`** in a browser (Chrome recommended).
-2. The page is static and runs fully on the client.
-
----
-
-## Notes
-- The website is currently a front-end demo; it does not directly connect to MySQL from the browser.
-- SQL scripts are provided for database practice and validation.
 
 ---
 
 ## Developer
-**Sourish Dey**  
-23051223, KIIT University
 
+**Sourish Dey**  
+23051223, KIIT University  
 Portfolio: https://sourishdeyportfolio.vercel.app/
